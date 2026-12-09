@@ -179,6 +179,12 @@ const db = getFirestore(app);
                         descripcion: descripcion,
                         imagen: e.target.result
                     });
+                    guardarEventoFirebase(
+                        fecha,
+                        evento,
+                        descripcion,
+                        e.target.result
+                    );
 
                     //localStorage.setItem(
                         //"eventos",
