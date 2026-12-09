@@ -1,0 +1,154 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background-color: #f4f4f4;
+}
+.menu-superior{
+    position: fixed;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    background: #00264d;
+    transition: 0.4s;
+    z-index: 1000;
+}
+
+.menu-superior:hover{
+    top: 0;
+}
+
+.menu-superior::before{
+    content: "☰ Menú";
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00264d;
+    color: white;
+    padding: 8px 25px;
+    border-radius: 0 0 10px 10px;
+    cursor: pointer;
+}
+
+.menu-contenido{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+}
+
+.menu-contenido a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu-contenido a:hover{
+    color: #ffd700;
+}
+.encabezado{
+    width: 95%;
+    margin: 0 auto;
+    background-color: #083b77;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo{
+    width: 130px;
+    height: auto;
+}
+
+.texto-encabezado h1{
+    color: white;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.texto-encabezado p{
+    color: white;
+    font-size: 24px;
+}
+
+.contenedor{
+    width: 95%;
+    margin: 40px auto;
+}
+
+.contenedor h2{
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* TABLA */
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th{
+    background-color: #083b77;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+td{
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+    word-break: break-word;
+}
+
+tr:nth-child(even){
+    background-color: #f8f8f8;
+}
+
+/* IMAGEN */
+
+.imagen-evento{
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* BOTON */
+
+button{
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #b71c1c;
+}
+
+/* LINK VOLVER */
+
+.contenedor a{
+    color: #4a148c;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.contenedor a:hover{
+    text-decoration: underline;
+}
+

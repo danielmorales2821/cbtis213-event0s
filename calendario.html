@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario</title>
+
+    <link rel="stylesheet" href="calendario.css">
+</head>
+
+<body>
+
+    <div class="menu-superior">
+        <div class="menu-contenido">
+            <a href="eventos.html">Eventos Registrados</a>
+            <a href="fechas.html">Fechas</a>
+            <a href="chatbot.html">ChatBot</a>
+        </div>
+    </div>
+
+    <div class="encabezado">
+        <img src="logo.webp" alt="Logo CBTIS 213" class="logo">
+
+        <div class="texto-encabezado">
+            <h1>CBTIS 213</h1>
+            <p>Sistema de Registro de Eventos Escolares</p>
+        </div>
+    </div>
+
+    <div class="contenedor">
+
+        <h2>Agregar Evento</h2>
+
+        <input type="date" id="fecha">
+
+        <input
+            type="text"
+            id="evento"
+            placeholder="Nombre del evento">
+
+        <textarea
+            id="descripcion"
+            placeholder="Descripción del evento"
+            rows="4"></textarea>
+
+        <input
+            type="file"
+            id="imagen"
+            accept="image/*">
+
+        <br><br>
+
+        <img
+            id="vistaPrevia"
+            alt="Vista previa">
+
+        <br><br>
+
+        <button onclick="guardarEvento()">
+            Guardar Evento
+        </button>
+
+    </div>
+
+
+<script>
+
+        document
+            .getElementById("imagen")
+            .addEventListener("change", function() {
+
+                const archivo = this.files[0];
+
+                if (!archivo) return;
+
+                const lector = new FileReader();
+
+                lector.onload = function(e) {
+
+                    const vista =
+                        document.getElementById("vistaPrevia");
+
+                    vista.src = e.target.result;
+                    vista.style.display = "block";
+                };
+
+                lector.readAsDataURL(archivo);
+            });
+
+        function guardarEvento() {
+
+            let fecha =
+                document.getElementById("fecha").value;
+
+            let evento =
+                document.getElementById("evento").value;
+
+            let descripcion =
+                document.getElementById("descripcion").value;
+
+            let archivo =
+                document.getElementById("imagen").files[0];
+
+            if (
+                fecha === "" ||
+                evento.trim() === "" ||
+                descripcion.trim() === ""
+            ) {
+
+                alert("Completa todos los campos");
+                return;
+            }
+
+            let eventos =
+                JSON.parse(
+                    localStorage.getItem("eventos")
+                ) || [];
+
+            if (archivo) {
+
+                let lector = new FileReader();
+
+                lector.onload = function(e) {
+
+                    eventos.push({
+                        fecha: fecha,
+                        evento: evento,
+                        descripcion: descripcion,
+                        imagen: e.target.result
+                    });
+
+                    localStorage.setItem(
+                        "eventos",
+                        JSON.stringify(eventos)
+                    );
+
+                    limpiarFormulario();
+
+                    alert(
+                        "Evento guardado correctamente"
+                    );
+                };
+
+                lector.readAsDataURL(archivo);
+
+            } else {
+
+                eventos.push({
+                    fecha: fecha,
+                    evento: evento,
+                    descripcion: descripcion,
+                    imagen: ""
+                });
+
+                localStorage.setItem(
+                    "eventos",
+                    JSON.stringify(eventos)
+                );
+
+                limpiarFormulario();
+
+                alert(
+                    "Evento guardado correctamente"
+                );
+            }
+        }
+
+        function limpiarFormulario() {
+
+            document.getElementById(
+                "fecha"
+            ).value = "";
+
+            document.getElementById(
+                "evento"
+            ).value = "";
+
+            document.getElementById(
+                "descripcion"
+            ).value = "";
+
+            document.getElementById(
+                "imagen"
+            ).value = "";
+
+            const vista =
+                document.getElementById(
+                    "vistaPrevia"
+                );
+
+            vista.src = "";
+            vista.style.display = "none";
+        }
+
+    </script>
+
+</body>
+</html>

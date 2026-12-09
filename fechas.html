@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fechas Registradas</title>
+    <link rel="stylesheet" href="fechas.css">
+</head>
+
+<body>
+
+    <div class="menu-superior">
+        <div class="menu-contenido">
+            <a href="calendario.html">Agregar Evento</a>
+            <a href="eventos.html">Eventos Registrados</a>
+            <a href="chatbot.html">ChatBot</a>
+        </div>
+    </div>
+
+    <div class="encabezado">
+        <img src="logo.webp" alt="Logo CBTIS 213" class="logo">
+
+        <div class="texto-encabezado">
+            <h1>CBTIS 213</h1>
+            <p>Sistema de Registro de Eventos Escolares</p>
+        </div>
+    </div>
+
+    <div class="contenedor">
+
+        <h2>Eventos y Fechas Registradas</h2>
+
+        <div id="listaEventos"></div>
+
+    </div>
+
+    <script>
+
+        function cargarEventos() {
+
+            let eventos =
+                JSON.parse(localStorage.getItem("eventos")) || [];
+
+            let lista =
+                document.getElementById("listaEventos");
+
+            lista.innerHTML = "";
+
+            if(eventos.length === 0){
+
+                lista.innerHTML = `
+                    <div class="sin-eventos">
+                        No hay eventos registrados
+                    </div>
+                `;
+
+                return;
+            }
+
+            eventos.forEach(evento => {
+
+                lista.innerHTML += `
+
+                    <div class="tarjeta-evento">
+
+                        ${
+                            evento.imagen
+                            ? `<img src="${evento.imagen}" class="imagen-evento">`
+                            : ''
+                        }
+
+                        <div class="contenido-evento">
+
+                            <h3>${evento.evento}</h3>
+
+                            <span class="fecha">
+                                📅 ${evento.fecha}
+                            </span>
+
+                            <p>
+                                ${evento.descripcion}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+        }
+
+        cargarEventos();
+
+    </script>
+
+</body>
+</html>

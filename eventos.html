@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Registrados</title>
+    <link rel="stylesheet" href="eventos.css">
+</head>
+<body>
+
+    <div class="menu-superior">
+        <div class="menu-contenido">
+            <a href="calendario.html">Agregar Evento</a>
+            <a href="fechas.html">Fechas</a>
+            <a href="chatbot.html">ChatBot</a>
+        </div>
+    </div>
+
+    <div class="encabezado">
+        <img src="logo.webp" alt="Logo CBTIS 213" class="logo">
+
+        <div class="texto-encabezado">
+            <h1>CBTIS 213</h1>
+            <p>Sistema de Registro de Eventos Escolares</p>
+        </div>
+    </div>
+
+    <div class="contenedor">
+
+        <h2>Eventos Guardados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Fecha</th>
+                    <th>Evento</th>
+                    <th>Descripción</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaEventos"></tbody>
+        </table>
+
+    </div>
+    
+    <script>
+
+        function mostrarEventos() {
+
+            let eventos =
+                JSON.parse(localStorage.getItem("eventos")) || [];
+
+            let tabla =
+                document.getElementById("listaEventos");
+
+            tabla.innerHTML = "";
+
+            if(eventos.length === 0){
+
+                tabla.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            No hay eventos registrados
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            eventos.forEach((ev,index)=>{
+
+                tabla.innerHTML += `
+                    <tr>
+
+                        <td>
+                            ${
+                                ev.imagen
+                                ? `<img src="${ev.imagen}" class="imagen-evento">`
+                                : 'Sin imagen'
+                            }
+                        </td>
+
+                        <td>${ev.fecha}</td>
+
+                        <td>${ev.evento}</td>
+
+                        <td>${ev.descripcion}</td>
+
+                        <td>
+                            <button onclick="eliminarEvento(${index})">
+                                Eliminar
+                            </button>
+                        </td>
+
+                    </tr>
+                `;
+            });
+        }
+
+        function eliminarEvento(index){
+
+            let eventos =
+                JSON.parse(localStorage.getItem("eventos")) || [];
+
+            eventos.splice(index,1);
+
+            localStorage.setItem(
+                "eventos",
+                JSON.stringify(eventos)
+            );
+
+            mostrarEventos();
+        }
+
+        mostrarEventos();
+
+    </script>
+
+</body>
+</html>

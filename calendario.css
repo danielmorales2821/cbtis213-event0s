@@ -1,0 +1,142 @@
+body{
+    font-family: Arial, sans-serif;
+    background: #eaf2ff;
+    margin: 0;
+    padding: 0;
+}
+
+.encabezado{
+    background:#491000;
+    color:white;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.logo{
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: white;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.texto-encabezado{
+    text-align:left;
+}
+
+.texto-encabezado h1{
+    margin:0;
+    font-size:36px;
+}
+
+.texto-encabezado p{
+    margin-top:5px;
+    font-size:18px;
+}
+.encabezado h1{
+    margin: 0;
+}
+
+.encabezado p{
+    margin-top: 5px;
+}
+
+.contenedor{
+    background: white;
+    width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+input, textarea, button{
+    width: 95%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button{
+    background: #003366;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #004c99;
+}
+
+.titulo{
+    text-align: center;
+    color: #003366;
+}
+.menu-superior{
+    position: fixed;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    background: #00264d;
+    transition: 0.4s;
+    z-index: 1000;
+}
+
+.menu-superior:hover{
+    top: 0;
+}
+
+.menu-superior::before{
+    content: "☰ Menú";
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00264d;
+    color: white;
+    padding: 8px 25px;
+    border-radius: 0 0 10px 10px;
+    cursor: pointer;
+}
+
+.menu-contenido{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+}
+
+.menu-contenido a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu-contenido a:hover{
+    color: #ffd700;
+}
+
+#vistaPrevia{
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: none;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.imagen-evento{
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}

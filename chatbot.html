@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot CBTIS 213</title>
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+
+    <div class="menu-superior">
+        <div class="menu-contenido">
+            <a href="calendario.html">Agregar Evento</a>
+            <a href="eventos.html">Eventos Registrados</a>
+            <a href="fechas.html">Fechas</a>
+        </div>
+    </div>
+
+    <div class="encabezado">
+        <img src="logo.webp" alt="Logo CBTIS 213" class="logo">
+
+        <div class="texto-encabezado">
+            <h1>CBTIS 213</h1>
+            <p>Asistente Virtual</p>
+        </div>
+    </div>
+
+    <div class="contenedor">
+
+        <h2>ChatBot de Ayuda</h2>
+
+        <div id="chat">
+
+            <div class="mensaje bot">
+                Hola 👋, soy el asistente del CBTIS 213.
+                ¿En qué puedo ayudarte?
+            </div>
+
+        </div>
+
+        <input
+            type="text"
+            id="pregunta"
+            placeholder="Escribe tu pregunta">
+
+        <button onclick="responder()">
+            Enviar
+        </button>
+
+    </div>
+
+    <script>
+
+        function responder() {
+
+            let pregunta =
+                document.getElementById("pregunta")
+                .value
+                .toLowerCase();
+
+            let respuesta = "Lo siento, no entiendo esa pregunta.";
+
+            if (pregunta.includes("como agrego un evento?")) {
+
+                respuesta =
+                "Para agregar un evento ve a la página principal, llena los campos y presiona Guardar Evento.";
+
+            }
+
+            else if (pregunta.includes("como veo los eventos?")) {
+
+                respuesta =
+                "Puedes consultar todos los eventos en la sección Eventos Registrados.";
+
+            }
+
+            else if (pregunta.includes("quiero ver los eventos")) {
+
+                respuesta =
+                "En la sección Fechas encontrarás todos los eventos organizados por fecha.";
+
+            }
+
+            else if (pregunta.includes("como agrego una imagen?")) {
+
+                respuesta =
+                "Al crear un evento puedes seleccionar una imagen desde tu computadora.";
+
+            }
+
+            else if (pregunta.includes("quiero eliminar?")) {
+
+                respuesta =
+                "Puedes eliminar un evento desde la página Eventos Registrados usando el botón Eliminar.";
+
+            }
+
+            const chat =
+                document.getElementById("chat");
+
+            chat.innerHTML += `
+                <div class="mensaje usuario">
+                    ${pregunta}
+                </div>
+            `;
+
+            chat.innerHTML += `
+                <div class="mensaje bot">
+                    ${respuesta}
+                </div>
+            `;
+
+            document.getElementById("pregunta").value = "";
+
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+    </script>
+
+</body>
+</html>

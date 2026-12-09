@@ -1,0 +1,226 @@
+.encabezado{
+background-color:#083b77;
+border-radius:15px;
+padding:25px;
+margin:20px;
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.logo{
+width:120px;
+}
+
+.texto-encabezado h1{
+color:white;
+font-size:50px;
+}
+
+.texto-encabezado p{
+color:white;
+font-size:22px;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background-color: #f4f4f4;
+}
+
+
+/* ENCABEZADO */
+
+.encabezado{
+    width: 95%;
+    margin: auto;
+    background-color: #083b77;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo{
+    width: 120px;
+    height: auto;
+}
+
+.texto-encabezado h1{
+    color: white;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.texto-encabezado p{
+    color: white;
+    font-size: 22px;
+}
+
+/* CONTENEDOR */
+
+.contenedor{
+    width: 95%;
+    margin: 30px auto;
+}
+
+.contenedor h2{
+    color: #083b77;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* TARJETAS */
+
+#listaEventos{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.tarjeta-evento{
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.imagen-evento{
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.contenido-evento{
+    padding: 20px;
+}
+
+.contenido-evento h3{
+    color: #083b77;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.fecha{
+    display: inline-block;
+    background-color: #083b77;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.contenido-evento p{
+    color: #333;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* MENSAJE SIN EVENTOS */
+
+.sin-eventos{
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .encabezado{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .texto-encabezado h1{
+        font-size: 35px;
+    }
+
+    .texto-encabezado p{
+        font-size: 18px;
+    }
+
+    .imagen-evento{
+        height: 220px;
+    }
+
+    .contenido-evento h3{
+        font-size: 22px;
+    }
+}
+
+.menu-superior{
+    padding: 15px 20px;
+}
+
+.menu-contenido{
+    display: flex;
+    gap: 20px;
+}
+
+.menu-contenido a{
+    text-decoration: none;
+    color: #551A8B;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu-contenido a:hover{
+    text-decoration: underline;
+}
+
+.menu-superior{
+    position: fixed;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    background: #00264d;
+    transition: 0.4s;
+    z-index: 1000;
+}
+
+.menu-superior:hover{
+    top: 0;
+}
+
+.menu-superior::before{
+    content: "☰ Menú";
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00264d;
+    color: white;
+    padding: 8px 25px;
+    border-radius: 0 0 10px 10px;
+    cursor: pointer;
+}
+
+.menu-contenido{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+}
+
+.menu-contenido a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu-contenido a:hover{
+    color: #ffd700;
+}
