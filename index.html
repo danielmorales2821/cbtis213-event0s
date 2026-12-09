@@ -63,7 +63,58 @@
     </div>
 
 
-<script>
+<script type="module">
+    import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBTO3AKE3MmKTbM7AJFlr62KBiHaKJgtsw",
+    authDomain: "cbtis213-eventos.firebaseapp.com",
+    projectId: "cbtis213-eventos",
+    storageBucket: "cbtis213-eventos.firebasestorage.app",
+    messagingSenderId: "461389289210",
+    appId: "1:461389289210:web:7e580e86d80432c7ba1b43",
+    measurementId: "G-JDZHP5EZBB"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+    async function guardarEventoFirebase(
+    fecha,
+    evento,
+    descripcion,
+    imagen
+){
+
+    try {
+
+        await addDoc(
+            collection(db, "eventos"),
+            {
+                fecha: fecha,
+                evento: evento,
+                descripcion: descripcion,
+                imagen: imagen
+            }
+        );
+
+        alert("Evento guardado en Firebase");
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("Error al guardar el evento");
+    }
+}
 
         document
             .getElementById("imagen")
@@ -151,6 +202,12 @@
                     descripcion: descripcion,
                     imagen: ""
                 });
+                guardarEventoFirebase(
+                    fecha,
+                    evento,
+                    descripcion,
+                    ""
+                );
 
                 localStorage.setItem(
                     "eventos",
